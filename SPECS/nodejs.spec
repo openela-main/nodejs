@@ -2,7 +2,7 @@
 ## (rpmautospec version 0.6.5)
 ## RPMAUTOSPEC: autorelease, autochangelog
 %define autorelease(e:s:pb:n) %{?-p:0.}%{lua:
-    release_number = 5;
+    release_number = 1;
     base_release_number = tonumber(rpm.expand("%{?-b*}%{!?-b:1}"));
     print(release_number + base_release_number - 1);
 }%{?-e:.%{-e*}}%{?-s:.%{-s*}}%{!?-n:%{?dist}}
@@ -13,50 +13,52 @@
 %{load:%{_sourcedir}/nodejs.srpm.macros}
 
 # === Versions of any software shipped in the main nodejs tarball
-%nodejs_define_version node 1:24.22.1-%{autorelease} -p
+%nodejs_define_version node 1:24.22.3-%{autorelease} -p
 
 # The following ones are generated via script;
 # expect anything between the markers to be overwritten on any update.
 
 # BEGIN automatic-version-macros  # DO NOT REMOVE THIS LINE!
-# Version from node-v24.22.1/src/node_version.h
+# Version from node-v24.22.3/src/node_version.h
 %global node_soversion 137
 
-# Version from node-v24.22.1/deps/ada/ada.h
+# Version from node-v24.22.3/deps/ada/ada.h
 %nodejs_define_version ada 4.0.0
-# Version from node-v24.22.1/deps/brotli/c/common/version.h
-%nodejs_define_version brotli 1.2.0
-# Version from node-v24.22.1/deps/cares/include/ares_version.h
+# Version from node-v24.22.3/deps/brotli/c/common/version.h
+%nodejs_define_version brotli 1.2.1
+# Version from node-v24.22.3/deps/cares/include/ares_version.h
 %nodejs_define_version c_ares 1.34.9
-# Version from node-v24.22.1/deps/histogram/include/hdr/hdr_histogram_version.h
+# Version from node-v24.22.3/deps/histogram/include/hdr/hdr_histogram_version.h
 %nodejs_define_version histogram 0.11.10
-# Version from node-v24.22.1/tools/icu/current_ver.dep
+# Version from node-v24.22.3/tools/icu/current_ver.dep
 %nodejs_define_version icu 78.3 -p
-# Version from node-v24.22.1/deps/uv/include/uv/version.h
+# Version from node-v24.22.3/deps/uv/include/uv/version.h
 %nodejs_define_version libuv 1.52.1
-# Version from node-v24.22.1/deps/llhttp/include/llhttp.h
-%nodejs_define_version llhttp 9.4.3
-# Version from node-v24.22.1/deps/merve/merve.h
+# Version from node-v24.22.3/deps/llhttp/include/llhttp.h
+%nodejs_define_version llhttp 9.4.4
+# Version from node-v24.22.3/deps/merve/merve.h
 %nodejs_define_version merve 1.2.2
-# Version from node-v24.22.1/deps/nghttp2/lib/includes/nghttp2/nghttp2ver.h
+# Version from node-v24.22.3/deps/nghttp2/lib/includes/nghttp2/nghttp2ver.h
 %nodejs_define_version nghttp2 1.70.0
-# Version from node-v24.22.1/deps/ngtcp2/nghttp3/lib/includes/nghttp3/version.h
+# Version from node-v24.22.3/deps/ngtcp2/nghttp3/lib/includes/nghttp3/version.h
 %nodejs_define_version nghttp3 1.18.0
-# Version from node-v24.22.1/deps/ngtcp2/ngtcp2/lib/includes/ngtcp2/version.h
+# Version from node-v24.22.3/deps/ngtcp2/ngtcp2/lib/includes/ngtcp2/version.h
 %nodejs_define_version ngtcp2 1.25.0
-# Version from node-v24.22.1/lib/punycode.js
+# Version from node-v24.22.3/deps/minimatch/package.json
+%nodejs_define_version nodejs-minimatch 10.2.6
+# Version from node-v24.22.3/lib/punycode.js
 %nodejs_define_version nodejs-punycode 2.1.0
-# Version from node-v24.22.1/deps/undici/src/package.json
-%nodejs_define_version nodejs-undici 7.30.1
-# Version from node-v24.22.1/deps/npm/package.json
+# Version from node-v24.22.3/deps/undici/src/package.json
+%nodejs_define_version nodejs-undici 7.30.2
+# Version from node-v24.22.3/deps/npm/package.json
 %nodejs_define_version npm 1:11.19.1
-# Version from node-v24.22.1/deps/sqlite/sqlite3.h
+# Version from node-v24.22.3/deps/sqlite/sqlite3.h
 %nodejs_define_version sqlite 3.54.1
-# Version from node-v24.22.1/deps/uvwasi/include/uvwasi.h
+# Version from node-v24.22.3/deps/uvwasi/include/uvwasi.h
 %nodejs_define_version uvwasi 0.0.23
-# Version from node-v24.22.1/deps/v8/include/v8-version.h
+# Version from node-v24.22.3/deps/v8/include/v8-version.h
 %nodejs_define_version v8 3:13.6.233.17 -p
-# Version from node-v24.22.1/deps/zlib/zlib.h
+# Version from node-v24.22.3/deps/zlib/zlib.h
 %nodejs_define_version zlib 1.3.2.1-motley
 # END automatic-version-macros  # DO NOT REMOVE THIS LINE!
 
@@ -106,7 +108,7 @@ BuildRequires:  git-core
 BuildRequires:  jq
 BuildRequires:  nodejs-packaging
 # Build system and supporting tools
-BuildRequires:  gcc-toolset-12
+BuildRequires:  gcc-toolset-13
 BuildRequires:  pkgconf, ninja-build
 BuildRequires:  python%{python3_pkgversion}-devel
 BuildRequires:  %{py3_dist setuptools jinja2}
@@ -114,7 +116,7 @@ BuildRequires:  %{py3_dist setuptools jinja2}
 BuildRequires:  pkgconfig(openssl) >= 3.0.2
 %nodejs_declare_bundled -a  ada
 %nodejs_declare_bundled -a  brotli      -plibbrotlidec,libbrotlienc
-%nodejs_declare_bundled -a  c-ares      -sc-ares-devel
+%nodejs_declare_bundled -a  c-ares
 %nodejs_declare_bundled -a  histogram
 %nodejs_declare_bundled -a  icu
 %nodejs_declare_bundled -a  libuv
@@ -170,8 +172,6 @@ Source101:      nodejs.srpm.macros
 0001-npm-update-ip-address-to-10.7.4.patch
 # undici CVE fixes for the copy bundled in npm
 0001-npm-update-undici-to-6.29.1.patch
-# sqlite CVE fixes
-0001-deps-update-sqlite-to-3.54.1.patch
 
 %description
 Node.js is a platform built on Chrome's JavaScript runtime
@@ -278,10 +278,10 @@ readonly -a potential_python_scripts=(
 %py3_shebang_fix "${potential_python_scripts[@]}"
 
 %build
-# activate gcc-toolset-12
+# activate gcc-toolset-13
 # - disable annobin watermarking
-#   https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/developing_c_and_cpp_applications_in_rhel_9/assembly_additional-toolsets-for-development-rhel-9_developing-applications#ref_specifics-of-annobin-in-gcc-toolset-12_gcc-toolset-12
-. /opt/rh/gcc-toolset-12/enable
+#   https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/developing_c_and_cpp_applications_in_rhel_9/assembly_additional-toolsets-for-development-rhel-9_developing-applications#ref_specifics-of-annobin-in-gcc-toolset-13_gcc-toolset-13
+. /opt/rh/gcc-toolset-13/enable
 %undefine _annotated_build
 
 # additional build flags
@@ -547,6 +547,9 @@ bash '%{SOURCE10}' "${RPM_BUILD_ROOT}%{_bindir}/node" test/ '%{SOURCE11}'
 
 %changelog
 ## START: Generated by rpmautospec
+* Thu Nov 19 2026 Andrei Radchenko <aradchen@redhat.com> - 1:24.22.3-1
+- Rebase to v24.22.3
+
 * Thu Nov 05 2026 Jan Staněk <jstanek@redhat.com> - 1:24.22.1-5
 - Update bundled sqlite to 3.54.1
 
@@ -562,30 +565,29 @@ bash '%{SOURCE10}' "${RPM_BUILD_ROOT}%{_bindir}/node" test/ '%{SOURCE11}'
 * Tue Oct 27 2026 Andrei Radchenko <aradchen@redhat.com> - 1:24.22.1-1
 - Update to version 24.22.1
 
-* Sun Sep 20 2026 tjuhasz <tjuhasz@redhat.com> - 1:24.21.0-1
-- Update to version 24.21.0
-
-* Tue Aug 18 2026 tjuhasz <tjuhasz@redhat.com> - 1:24.19.0-1
+* Mon Aug 31 2026 tjuhasz <tjuhasz@redhat.com> - 1:24.19.0-1
 - Update to version 24.19.0
 
-* Thu Aug 06 2026 tjuhasz <tjuhasz@redhat.com> - 1:24.18.0-6
+* Mon Aug 31 2026 tjuhasz <tjuhasz@redhat.com> - 1:24.18.0-6
 - Update brace-expansion from 5.0.6 to 5.0.9 to address CVE-2026-13149
   (memory exhaustion via deeply chained brace groups). as well as
   CVE-2026-14257 (fixed in 5.0.8).
 
-* Wed Aug 05 2026 tjuhasz <tjuhasz@redhat.com> - 1:24.18.0-5
-- Fix for CVE-2026-69192 & CVE-2026-54272 : ip-address
+* Mon Aug 31 2026 Tomas Juhasz <tjuhasz@redhat.com> - 1:24.18.0-5
+- deps: update sqlite to 3.53.4 and ip-address to 10.4.0
+- deps: update sqlite to 3.53.4 Fix: CVE-2026-11824, CVE-2026-11822
+  Resolves: RHEL-218284 RHEL-218265
 
-* Mon Aug 03 2026 Andrei Radchenko <aradchen@redhat.com> - 1:24.18.0-4
-- deps: update sqlite to 3.53.4
-
-* Mon Jul 20 2026 Andrei Radchenko <aradchen@redhat.com> - 1:24.18.0-3
+* Tue Jul 28 2026 Andrei Radchenko <aradchen@redhat.com> - 1:24.18.0-4
 - Fix CVE-2026-59873, CVE-2026-59874 (node-tar) in npm's bundled tar
 
-* Mon Jul 20 2026 Andrei Radchenko <aradchen@redhat.com> - 1:24.18.0-2
+* Tue Jul 28 2026 Andrei Radchenko <aradchen@redhat.com> - 1:24.18.0-3
 - Fix CVE-2026-13149 (brace-expansion) in npm's bundled brace-expansion
 
-* Fri Jun 26 2026 tjuhasz <tjuhasz@redhat.com> - 1:24.18.0-1
+* Tue Jul 14 2026 tjuhasz <tjuhasz@redhat.com> - 1:24.18.0-2
+- Correct gcc-toolset version.
+
+* Tue Jul 07 2026 tjuhasz <tjuhasz@redhat.com> - 1:24.18.0-1
 - Update to version 24.18.0
 
 * Wed Apr 01 2026 Jan Staněk <jstanek@redhat.com> - 1:24.14.1-2
