@@ -79,7 +79,7 @@
 %global nodejs_epoch 1
 %global nodejs_major 22
 %global nodejs_minor 23
-%global nodejs_patch 2
+%global nodejs_patch 5
 # nodejs_soversion - from NODE_MODULE_VERSION in src/node_version.h
 %global nodejs_soversion 127
 %global nodejs_abi %{nodejs_soversion}
@@ -106,10 +106,10 @@
 
 # c-ares - from deps/cares/include/ares_version.h
 # https://github.com/nodejs/node/pull/9332
-%global c_ares_version 1.34.6
+%global c_ares_version 1.34.9
 
 # llhttp - from deps/llhttp/include/llhttp.h
-%global llhttp_version 9.4.3
+%global llhttp_version 9.4.4
 
 # libuv - from deps/uv/include/uv/version.h
 %global libuv_version 1.51.0
@@ -125,7 +125,7 @@
 
 # ICU - from tools/icu/current_ver.dep
 %global icu_major 78
-%global icu_minor 2
+%global icu_minor 3
 %global icu_version %{icu_major}.%{icu_minor}
 
 %global icudatadir %{nodejs_datadir}/icudata
@@ -146,7 +146,7 @@
 
 # npm - from deps/npm/package.json
 %global npm_epoch 1
-%global npm_version 10.9.8
+%global npm_version 10.9.9
 
 # In order to avoid needing to keep incrementing the release version for the
 # main package forever, we will just construct one for npm that is guaranteed
@@ -163,10 +163,10 @@
 %global histogram_version 0.11.9
 
 # sqlite – from deps/sqlite/sqlite3.h
-%global sqlite_version 3.53.4
+%global sqlite_version 3.54.1
 
 # Version: jq '.version' deps/undici/src/package.json
-%global undici_version 6.28.0
+%global undici_version 6.29.1
 
 
 Name: nodejs
@@ -210,8 +210,8 @@ Source201: cjs-module-lexer-2.2.0.tar.gz
 # Version source (cjs-module-lexer tarball): Makefile
 Source202: https://github.com/WebAssembly/wasi-sdk/archive/wasi-sdk-12/wasi-sdk-wasi-sdk-12.tar.gz
 
-# Original: https://github.com/nodejs/undici/archive/refs/tags/v6.28.0.tar.gz
-# Adjustments: rm -f undici-6.28.0/lib/llhttp/llhttp*wasm*
+# Original: https://github.com/nodejs/undici/archive/refs/tags/v6.29.1.tar.gz
+# Adjustments: rm -f undici-6.29.1/lib/llhttp/llhttp*wasm*
 Source211: undici-%{undici_version}.tar.gz
 
 # The WASM blob was made using wasi-sdk v16; compiler libraries are linked in.
@@ -223,14 +223,13 @@ Source301: test-should-pass.txt
 
 Patch1: 0001-Remove-unused-OpenSSL-config.patch
 Patch2: 0002-fips-disable-options.patch
-# npm deps patches
-Patch3: 0003-CVE-2026-59873-CVE-2026-59874-upgrade-bundled-tar-to-7.5.19.patch
-# CVE-2026-11824 and CVE-2026-11822
-Patch4: 0001-update-sqlite-to-3.53.4.patch
-# CVE-2026-69192-CVE-2026-54272 within deps/npm/../ip-address
-Patch5: 0001-CVE-2026-69192-CVE-2026-54272-ip-address-10.4.0.patch 
-# Brace-expansion rebase to 2.1.4
-Patch6: 0001-CVE-2026-69152-brace-expansion-2.1.4.patch 
+Patch3: 0001-fix-build-with-shared-brotli.patch
+
+# Downstream deps patches
+Patch4: 0001-deps-update-brace-expansion-to-5.0.12.patch
+Patch5: 0001-npm-update-brace-expansion-to-2.1.7.patch
+Patch6: 0001-npm-update-ip-address-to-10.7.4.patch
+Patch7: 0006-CVE-2026-9496-pacote-avoid-redos-in-addGitSha.patch
 %global pkgname nodejs
 
 BuildRequires: make
@@ -961,6 +960,18 @@ end
 
 
 %changelog
+* Mon Nov 2 2026 Tomas Juhasz <tjuhasz@redhat.com> - 1:22.23.4-1
+- Rebase to version 22.23.4
+  Fixes: CVE-2026-102278 CVE-2026-102276 CVE-2026-109869 CVE-2026-109383 
+   CVE-2026-109829 CVE-2026-105482 CVE-2026-106069 CVE-2026-87018
+  Resolves: RHEL-281620 RHEL-281866 RHEL-284783 RHEL-284803 RHEL-284817
+   RHEL-291375 RHEL-291380 RHEL-284872 RHEL-289618
+
+* Mon Sep 21 2026 Tomas Juhasz <tjuhasz@redhat.com> - 1:22.23.2-2
+  Patches pacote CVE and updates undici to 6.28.1
+  Fixes: CVE-2026-9496 CVE-2026-19534
+  Resolves: RHEL-259888 RHEL-255268
+
 * Mon Aug 10 2026 Tomas Juhasz <tjuhasz@redhat.com> - 1:22.23.2-1
 - Update to version 22.23.2
   Fixes: CVE-2026-56846 CVE-2026-56848 CVE-2026-58043
