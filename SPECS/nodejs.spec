@@ -58,7 +58,7 @@
 %global nodejs_epoch 1
 %global nodejs_major 22
 %global nodejs_minor 23
-%global nodejs_patch 2
+%global nodejs_patch 5
 # nodejs_soversion - from NODE_MODULE_VERSION in src/node_version.h
 %global nodejs_soversion 127
 %global nodejs_abi %{nodejs_soversion}
@@ -85,10 +85,10 @@
 
 # c-ares - from deps/cares/include/ares_version.h
 # https://github.com/nodejs/node/pull/9332
-%global c_ares_version 1.34.6
+%global c_ares_version 1.34.9
 
 # llhttp - from deps/llhttp/include/llhttp.h
-%global llhttp_version 9.4.3
+%global llhttp_version 9.4.4
 
 # libuv - from deps/uv/include/uv/version.h
 %global libuv_version 1.51.0
@@ -104,7 +104,7 @@
 
 # ICU - from tools/icu/current_ver.dep
 %global icu_major 78
-%global icu_minor 2
+%global icu_minor 3
 %global icu_version %{icu_major}.%{icu_minor}
 
 %global icudatadir %{nodejs_datadir}/icudata
@@ -125,7 +125,7 @@
 
 # npm - from deps/npm/package.json
 %global npm_epoch 1
-%global npm_version 10.9.8
+%global npm_version 10.9.9
 
 # In order to avoid needing to keep incrementing the release version for the
 # main package forever, we will just construct one for npm that is guaranteed
@@ -142,7 +142,10 @@
 %global histogram_version 0.11.9
 
 # sqlite – from deps/sqlite/sqlite3.h
-%global sqlite_version 3.53.4
+%global sqlite_version 3.54.1
+
+# Version: jq '.version' deps/undici/src/package.json
+%global undici_version 6.29.1
 
 
 Name: nodejs
@@ -173,14 +176,20 @@ Source203: v8.pc.in
 Source300: test-runner.sh
 Source301: test-should-pass.txt
 
+# Original: https://github.com/nodejs/undici/archive/refs/tags/v6.29.1.tar.gz
+# Adjustments: rm -f undici-6.29.1/lib/llhttp/llhttp*wasm*
+Source211: undici-%{undici_version}.tar.gz
+
 Patch: 0001-Remove-unused-OpenSSL-config.patch
 Patch: 0003-fips-disable-options.patch
-# CVE-2026-11824 and CVE-2026-11822
-Patch: 0001-update-sqlite-to-3.53.4.patch
-# npm deps patches
-Patch: 0003-CVE-2026-59873-CVE-2026-59874-tar-rebase-to-7.5.19.patch
-Patch: 0004-CVE-2026-69192-CVE-2026-54272-ip-address-10.4.0.patch
-Patch: 0005-CVE-2026-69152-brace-expansion-2.1.4.patch
+Patch: 0001-fix-build-with-shared-brotli.patch
+
+# Downstream deps patches
+Patch: 0001-deps-update-brace-expansion-to-5.0.12.patch
+Patch: 0001-npm-update-brace-expansion-to-2.1.7.patch
+Patch: 0001-npm-update-ip-address-to-10.7.4.patch
+Patch: 0006-CVE-2026-9496-pacote-avoid-redos-in-addGitSha.patch
+
 %global pkgname nodejs
 
 BuildRequires: make
@@ -339,7 +348,7 @@ Requires: nodejs-cjs-module-lexer
 %endif
 
 %if %{with bundled_undici}
-Provides: bundled(nodejs-undici) = 6.28.0
+Provides: bundled(nodejs-undici) = %{undici_version}
 %else
 BuildRequires: nodejs-undici
 Requires: nodejs-undici
@@ -902,38 +911,51 @@ end
 
 
 %changelog
+* Mon Nov 2 2026 Tomas Juhasz <tjuhasz@redhat.com> - 1:22.23.4-1
+- Rebase to version 22.23.4
+  Fixes: CVE-2026-102278 CVE-2026-102276 CVE-2026-109869 CVE-2026-109383
+   CVE-2026-109829 CVE-2026-105482 CVE-2026-106069 CVE-2026-87018
+  Resolves: RHEL-281706 RHEL-282244 RHEL-284791 RHEL-284810 RHEL-284822 
+   RHEL-284880 RHEL-291379 RHEL-291405 RHEL-289765
+
+* Mon Sep 21 2026 Tomas Juhasz <tjuhasz@redhat.com> - 1:22.23.2-2
+- Patches Pacote CVE and update undici to 6.28.1
+  Fixes: CVE-2026-9496 CVE-2026-19534
+  Resolves: RHEL-259889 RHEL-255272
+
 * Mon Aug 10 2026 Tomas Juhasz <tjuhasz@redhat.com> - 1:22.23.2-1
 - Update to version 22.23.2
   Fixes: CVE-2026-56846 CVE-2026-56848 CVE-2026-58043
-  Resolves: RHEL-234381 RHEL-234831 RHEL-234896
+  Resolves: RHEL-234906 RHEL-234825 RHEL-234384
 
 * Wed Aug 5 2026 Tomas Juhasz <tjuhasz@redhat.com> - 1:22.23.1-3
-- deps: update npm/ip-address to 10.4.0 
-- deps: update npm/brace-expansion to 2.1.4 
+- deps: update npm/ip-address to 10.4.0
+  Fix: CVE-2026-69192 & CVE-2026-54272
+  Resolves: RHEL-223918
+- deps: update npm/brace-expansion to 2.1.4
   Fix: CVE-2026-69192 & CVE-2026-54272 CVE-2026-69152
-  Resolves: RHEL-223914 RHEL-223798
-
-* Fri Jul 31 2026 Andrei Radchenko <aradchen@redhat.com> - 1:22.23.1-3
+  Resolves: RHEL-223785 RHEL-224669
 - deps: update sqlite to 3.53.4
   Fix: CVE-2026-11824, CVE-2026-11822
+  Resolves: RHEL-218268 RHEL-218286
 
 * Mon Jul 20 2026 Andrei Radchenko <aradchen@redhat.com> - 1:22.23.1-2
-- Fix CVE-2026-59873, CVE-2026-59874 (node-tar) by rebasing npm's bundled tar to 7.5.19
 - Fix CVE-2026-13149 (brace-expansion) in npm's bundled brace-expansion
-  Fixes: CVE-2026-59873 CVE-2026-59874 CVE-2026-13149
-  Resolves: RHEL-212550 RHEL-193849 RHEL-193891 RHEL-208680
+- Fix CVE-2026-59873, CVE-2026-59874 (node-tar) by rebasing npm's bundled tar to 7.5.19
+  Fixes: CVE-2026-13149
+  Resolves: RHEL-208685 RHEL-193881 RHEL-193846
 
-* Wed Jun 24 2026 Andrei Radchenko <aradchen@redhat.com> - 1:22.23.1-1
+* Tue Jul 7 2026 Tomas Juhasz <tjuhasz@redhat.com> - 1:22.23.1-1
 - Update to version 22.23.1
-  Resolves: RHEL-186622 RHEL-185998 RHEL-183669
-  Fixes: CVE-2026-12151 CVE-2026-48618 CVE-2026-48933 CVE-2026-48937 CVE-2026-48930 CVE-2026-48619 CVE-2026-48615 CVE-2026-48934 CVE-2026-48928 CVE-2026-48617 CVE-2026-48931 CVE-2026-48935 CVE-2026-42338
+  Resolves: RHEL-176171 RHEL-183662
+  Fixes: CVE-2026-12151 CVE-2026-48618 CVE-2026-48933 CVE-2026-48937 CVE-2026-48930 CVE-2026-48619 CVE-2026-48615 CVE-2026-48934 CVE-2026-48928 CVE-2026-48617 CVE-2026-48931 CVE-2026-48935
 
 * Wed Mar 25 2026 Andrei Radchenko <aradchen@redhat.com> - 1:22.22.2-1
 - Update to version 22.22.2
 - introduced patch updating deps/nghttp2 to v 1.68.1 for CVE-2026-27135
 - disabled failing tests in nghttp2 due to newer version
 - patch for npm/braces CVE-2026-25547
-  Resolves: RHEL-163370
+  Resolves: RHEL-154021
   Fixes: CVE-2026-1528 CVE-2026-2229 CVE-2026-1526 CVE-2026-1525 CVE-2026-27135 CVE-2026-27904 CVE-2026-26996 CVE-2026-25547
 
 * Tue Jan 13 2026 Tomas Juhasz <tjuhasz@redhat.com> - 1:22.22.0-1
