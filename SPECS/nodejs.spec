@@ -3,51 +3,51 @@
 %{load:%{_sourcedir}/nodejs.srpm.macros}
 
 # === Versions of any software shipped in the main nodejs tarball
-%nodejs_define_version node 1:26.13.1-1%{?dist} -p
+%nodejs_define_version node 1:26.15.0-1%{?dist} -p
 
 # The following ones are generated via script;
 # expect anything between the markers to be overwritten on any update.
 
 # BEGIN automatic-version-macros  # DO NOT REMOVE THIS LINE!
-# Version from node-v26.13.1/src/node_version.h
+# Version from node-v26.15.0/src/node_version.h
 %global node_soversion 147
 
-# Version from node-v26.13.1/deps/ada/ada.h
+# Version from node-v26.15.0/deps/ada/ada.h
 %nodejs_define_version ada 4.0.0
-# Version from node-v26.13.1/deps/brotli/c/common/version.h
+# Version from node-v26.15.0/deps/brotli/c/common/version.h
 %nodejs_define_version brotli 1.2.1
-# Version from node-v26.13.1/deps/cares/include/ares_version.h
+# Version from node-v26.15.0/deps/cares/include/ares_version.h
 %nodejs_define_version c_ares 1.34.9
-# Version from node-v26.13.1/deps/histogram/include/hdr/hdr_histogram_version.h
+# Version from node-v26.15.0/deps/histogram/include/hdr/hdr_histogram_version.h
 %nodejs_define_version histogram 0.12.0
-# Version from node-v26.13.1/tools/icu/current_ver.dep
+# Version from node-v26.15.0/tools/icu/current_ver.dep
 %nodejs_define_version icu 78.3 -p
-# Version from node-v26.13.1/deps/uv/include/uv/version.h
+# Version from node-v26.15.0/deps/uv/include/uv/version.h
 %nodejs_define_version libuv 1.52.1
-# Version from node-v26.13.1/deps/llhttp/include/llhttp.h
-%nodejs_define_version llhttp 9.4.4
-# Version from node-v26.13.1/deps/merve/merve.h
+# Version from node-v26.15.0/deps/llhttp/include/llhttp.h
+%nodejs_define_version llhttp 9.5.0
+# Version from node-v26.15.0/deps/merve/merve.h
 %nodejs_define_version merve 1.2.2
-# Version from node-v26.13.1/deps/nghttp2/lib/includes/nghttp2/nghttp2ver.h
-%nodejs_define_version nghttp2 1.70.0
-# Version from node-v26.13.1/deps/ngtcp2/nghttp3/lib/includes/nghttp3/version.h
-%nodejs_define_version nghttp3 1.18.0
-# Version from node-v26.13.1/deps/ngtcp2/ngtcp2/lib/includes/ngtcp2/version.h
-%nodejs_define_version ngtcp2 1.25.0
-# Version from node-v26.13.1/lib/punycode.js
+# Version from node-v26.15.0/deps/nghttp2/lib/includes/nghttp2/nghttp2ver.h
+%nodejs_define_version nghttp2 1.71.0
+# Version from node-v26.15.0/deps/ngtcp2/nghttp3/lib/includes/nghttp3/version.h
+%nodejs_define_version nghttp3 1.19.0
+# Version from node-v26.15.0/deps/ngtcp2/ngtcp2/lib/includes/ngtcp2/version.h
+%nodejs_define_version ngtcp2 1.26.0
+# Version from node-v26.15.0/lib/punycode.js
 %nodejs_define_version nodejs-punycode 2.1.0
-# Version from node-v26.13.1/deps/undici/src/package.json
-%nodejs_define_version nodejs-undici 8.12.4
-# Version from node-v26.13.1/deps/npm/package.json
-%nodejs_define_version npm 1:11.20.0
-# Version from node-v26.13.1/deps/sqlite/sqlite3.h
+# Version from node-v26.15.0/deps/undici/src/package.json
+%nodejs_define_version nodejs-undici 8.14.1
+# Version from node-v26.15.0/deps/npm/package.json
+%nodejs_define_version npm 1:11.21.3
+# Version from node-v26.15.0/deps/sqlite/sqlite3.h
 %nodejs_define_version sqlite 3.54.1
-# Version from node-v26.13.1/deps/uvwasi/include/uvwasi.h
+# Version from node-v26.15.0/deps/uvwasi/include/uvwasi.h
 %nodejs_define_version uvwasi 0.0.23
-# Version from node-v26.13.1/deps/v8/include/v8-version.h
+# Version from node-v26.15.0/deps/v8/include/v8-version.h
 %nodejs_define_version v8 3:14.6.202.34 -p
-# Version from node-v26.13.1/deps/zlib/zlib.h
-%nodejs_define_version zlib 1.3.2.1-motley
+# Version from node-v26.15.0/deps/zlib/zlib.h
+%nodejs_define_version zlib 1.4
 # END automatic-version-macros  # DO NOT REMOVE THIS LINE!
 
 # Special release for sub-packages with their own version string.
@@ -162,9 +162,6 @@ Source101:      nodejs.srpm.macros
 Patch0001: 0001-Remove-unused-OpenSSL-config.patch
 Patch0002: 0003-Disable-FIPS-options.patch
 Patch0005: 0002-configure-py3-compat-dict-merge-operator.patch
-Patch0006: 0001-fix-build-with-shared-brotli.patch
-Patch0007: 0001-Update-brace-expansion-to-5.0.12.patch
-Patch0008: 0001-npm-update-undici-to-6.29.1.patch
 
 %description
 Node.js is a platform built on Chrome's JavaScript runtime

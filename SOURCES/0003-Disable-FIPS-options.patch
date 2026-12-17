@@ -1,4 +1,4 @@
-From 99bd3d1cf210afa7b1a28cb1ce4affcfd9636aa7 Mon Sep 17 00:00:00 2001
+From 09c123aa98c4ea05730a84c035e3c8b01f8772d8 Mon Sep 17 00:00:00 2001
 From: Michael Dawson <midawson@redhat.com>
 Date: Fri, 23 Feb 2024 13:43:56 +0100
 Subject: [PATCH] Disable FIPS options
@@ -22,7 +22,7 @@ Signed-off-by: rpm-build <rpm-build>
  3 files changed, 20 insertions(+)
 
 diff --git a/lib/crypto.js b/lib/crypto.js
-index ac4b0a3..74f3034 100644
+index 3e720cd..523745a 100644
 --- a/lib/crypto.js
 +++ b/lib/crypto.js
 @@ -36,6 +36,9 @@ const {
@@ -35,7 +35,7 @@ index ac4b0a3..74f3034 100644
    ERR_CRYPTO_FIPS_FORCED,
    ERR_WORKER_UNSUPPORTED_OPERATION,
  } = require('internal/errors').codes;
-@@ -255,6 +258,13 @@ function getFips() {
+@@ -267,6 +270,13 @@ function getFips() {
  }
  
  function setFips(val) {
@@ -50,10 +50,10 @@ index ac4b0a3..74f3034 100644
      if (val) return;
      throw new ERR_CRYPTO_FIPS_FORCED();
 diff --git a/lib/internal/errors.js b/lib/internal/errors.js
-index d98495a..58067c3 100644
+index 117ad1e..7ce69a8 100644
 --- a/lib/internal/errors.js
 +++ b/lib/internal/errors.js
-@@ -1127,6 +1127,12 @@ module.exports = {
+@@ -1132,6 +1132,12 @@ module.exports = {
  //
  // Note: Node.js specific errors must begin with the prefix ERR_
  
@@ -67,12 +67,12 @@ index d98495a..58067c3 100644
    function(msg, permission = '', resource = '') {
      this.permission = permission;
 diff --git a/src/crypto/crypto_util.cc b/src/crypto/crypto_util.cc
-index 133a5c7..7609ae5 100644
+index f4f442d..3c777e0 100644
 --- a/src/crypto/crypto_util.cc
 +++ b/src/crypto/crypto_util.cc
-@@ -117,6 +117,10 @@ std::optional<std::string> ProcessFipsOptions() {
-   }
- #endif
+@@ -451,6 +451,10 @@ std::optional<std::string> ProcessFipsOptions() {
+   const bool force_fips = per_process::cli_options->force_fips_crypto;
+   if (!enable_fips && !force_fips) return std::nullopt;
  
 +  // Fedora: we do not support using these options at all
 +  // If we get here, just error out.
@@ -82,4 +82,5 @@ index 133a5c7..7609ae5 100644
    if (!ncrypto::setFipsEnabled(true, &errors)) {
      std::string error = "OpenSSL error when trying to enable FIPS";
 -- 
-2.55.0
+2.56.1
+
